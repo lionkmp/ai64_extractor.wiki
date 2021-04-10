@@ -107,4 +107,16 @@ _Multiple dots and spaces are converted to single, and both of these are trimmed
 	124	7C	|	UNICODE -WIN
 	125	7D	}	-> ]  (Not available on C64)
 	126	7E	~	-> -  (Not available on C64)
-	127	7F	
+	127	7F		-- (Reserved char in most systems)
+
+== Filename Reserved chars
+
+Source: [Wikipedia Filename](https://en.wikipedia.org/wiki/Filename#Comparison_of_filename_limitations)
+
+* FAT16/FAT32 (8.3): 0x00-0x1F 0x7F " * / : < > ? \ | + , . ; = [ ] (in some environments also: ! @)
+* VFAT: 0x00-0x1F 0x7F " * / : < > ? \ | 
+* NTFS: 0x00-0x1F 0x7F " * / : < > ? \ | 
+* ISO 9660 allows only these: A–Z 0–9 _ . 
+* Most Unix systems: / null
+
+And IDE64 CFS: * : = / ? 
