@@ -2,13 +2,13 @@
 
 This page documents the handling of the filename characters in different conversion modes.
 
-(TODO fix the formatting of this page)
-
 * Letters and Numbers are always kept as is.
-* Characters always removed are marked with --
-* Characters removed in Windows are marked with -WIN
+* Characters always removed are marked with -- (replaced to ".")
+* Characters removed in Windows are marked with -WIN (replaced to ".")
 * Characters kept in Unicode mode only are marked with UNICODE (replaced to "." otherwise)
 * Characters replaced are marked with ->X 
+
+_Multiple dots and spaces are converted to single, and both of these are trimmed from filename start and end._
 
 
 	DEC	HEX	Symbol
