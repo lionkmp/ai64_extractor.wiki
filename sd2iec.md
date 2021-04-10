@@ -7,14 +7,24 @@ SD2IEC devices allow to use SD cards on C64. The firmware supports FAT12/FAT16/F
 
 The [fatopts.c](https://www.sd2iec.de/gitweb/?p=sd2iec.git;a=blob;f=src/fatops.c;h=702e1fd6ae7043bc78babc4dd448182ffc79888c;hb=HEAD) file handles file names. Since it's a VFAT this does not have native support for PETSCII characters. 16 letter filenames are supported with standard C64 file extensions (no custom extensions). P00 format is natively supported for PETSCII compatibility.
 
+PRG, SEQ, REL, USR extensions are supported.
+
+When filename is too long, it is cut to 8.3 name with ~1, ~2 DOS like indexing. (README says length 8 is used for "maximum compatibility".)
+
+## Extension hiding
+
 There are two modes of the card, "hidden extension" or not:
 
 * @XE+ _"If enabled, files in FAT with a PRG/SEQ/USR/REL extension will have their extension removed and the file type changed to the type specified by the file extension+_
 * @XE-
 
-TODO check if this requires different output from ai64!
+In hidden extension (XE+) mode 16 character file names are allowed with the 4 standard extensions. Nonstandard extensions work up to 12 characters plus dot plus the extension. Anything beyond these is cut to 8.3 ~1 indexed names.
 
-PRG, SEQ, REL, USR extensions are supported.
+When the extension is not hidden (XE-), there is no way to use 16 character filenames, standard extensions work exactly as non-standard: anything is cut if longer than 12 chars plus dot plus 3 letter extension.
+
+In both modes **files without extension** are considered PRG and allow 16 characters.
+
+## Character support
 
 In `pet2asc()` function
 
@@ -27,9 +37,9 @@ In `is_valid_fat_char()` function:
 
 * alphanumeric (digit or letter) + '!', ' ', '#', ')', '-', '.'
 * `is_valid_fat_name()` allows only 1 dot in filename, last character must not be ' ' (space) or '.' (dot).
-* Anything else is converted to '_' in `build_name()` that converts a PETSCII name to FAT.
+* Anything else is converted to '_' in `build_name()` that converts a PETSCII name to FAT (that is probably used only when making a name automatically for a P00)
 
-When filename is too long, it is cut to 8.3 name with ~1, ~2 DOS like indexing. (README says length 8 is used for "maximum compatibility".)
+According to quick test other chars are also OK to copy to the card. Tested: ')', '+', '%', '&', '[', ']'
 
 ## P00 files
 
