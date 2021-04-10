@@ -29,6 +29,8 @@ In `is_valid_fat_char()` function:
 * `is_valid_fat_name()` allows only 1 dot in filename, last character must not be ' ' (space) or '.' (dot).
 * Anything else is converted to '_' in `build_name()` that converts a PETSCII name to FAT.
 
+When filename is too long, it is cut to 8.3 name with ~1, ~2 DOS like indexing. (README says length 8 is used for "maximum compatibility".)
+
 ## P00 files
 
 The [P00 file format](https://www.infinite-loop.at/Power64/Documentation/Power64-ReadMe/AE-File_Formats.html) encapsulates the original Commodore filenames. These are automatically extracted by sd2iec, for reading and writing too. (I.e. you'll see the internal name in directory listing and you can rename it.)
