@@ -2,6 +2,18 @@
 
 SD2IEC devices allow to use SD cards on C64. The firmware supports FAT12/FAT16/FAT32 filesystem on the card.
 
+## sd2iec support plan
+
+* Filenames 16 char + 3 char extension are too long in sd2iec. There only 16 with extension included allowed.
+* 12 char + extension would be fine, but that leaves room for improvements:
+  * in XE+ mode PRG,USR,REL,SEQ could be 16+extension
+  * in both XE+ and XE- mode ".PRG" could be removed (no extension) to allow 16 chars
+  * in some cases even non-PRG could work without extension, e.g. SID files in a folder (unless also used with IDE64 FileManager)
+* Some other char-conversions may be needed.
+* Consider encapsulating everything in P00 (but I don't really like that idea, as coming from IDE64 background)
+
+
+***
 
 ## sd2iec filenames
 
@@ -60,6 +72,12 @@ D64, D41(?), D71 and D81 are supported.
 ## DNP files
 
 FIXME check what is that :)
+
+## Uppercase/Lowercase
+
+May not be important, but files created on C64 are always UPPERCASE on the SD card except when they contain mixed case. Create a dir with full uppercase or full lowercase, both will be uppercase on the SD card, but appear as lowercase on C64. Only mixed case file names  keep their case original.
+
+_ai64 converts everything to lowercase anyway_
 
 ## External resources
 
