@@ -22,7 +22,9 @@ In hidden extension (XE+) mode 16 character file names are allowed with the 4 st
 
 When the extension is not hidden (XE-), there is no way to use 16 character filenames, standard extensions work exactly as non-standard: anything is cut if longer than 12 chars plus dot plus 3 letter extension.
 
-In both modes **files without extension** are considered PRG and allow 16 characters.
+In both modes **files without extension** are considered PRG and allow 16 characters. 
+
+In some cases it may be useful to drop extension. PRG for example. But also if you have a dir of full of SID files - you will know they are SID and you can play in SidPlay64. Giving you 4 more characters in file name. But in this case you can't play in IDE64 FileManager with the plugin assigned to file extension.
 
 ## Character support
 
@@ -40,6 +42,8 @@ In `is_valid_fat_char()` function:
 * Anything else is converted to '_' in `build_name()` that converts a PETSCII name to FAT (that is probably used only when making a name automatically for a P00)
 
 According to quick test other chars are also OK to copy to the card. Tested: ')', '+', '%', '&', '[', ']'
+
+"_" (underline) on FAT appears as back arrow "<-" on C64.
 
 ## P00 files
 
