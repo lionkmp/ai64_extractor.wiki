@@ -11,7 +11,7 @@ SD2IEC devices allow to use SD cards on C64. The firmware supports FAT12/FAT16/F
   * in some cases even non-PRG could work without extension, e.g. SID files in a folder (unless also used with IDE64 FileManager)
 * Some other char-conversions may be needed.
 * Consider encapsulating everything in P00 (but I don't really like that idea, as coming from IDE64 background)
-
+* Consider support for autoswap.lst files (this needs that the D64's of one program are in their own directories, ai64 does not create extra dirs currently. Not all ZIPs that contain multiple D64 files are related D64 files.)
 
 ***
 
