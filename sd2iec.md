@@ -53,9 +53,16 @@ In `is_valid_fat_char()` function:
 * `is_valid_fat_name()` allows only 1 dot in filename, last character must not be ' ' (space) or '.' (dot).
 * Anything else is converted to '_' in `build_name()` that converts a PETSCII name to FAT (that is probably used only when making a name automatically for a P00)
 
-According to quick test other chars are also OK to copy to the card. Tested: ')', '+', '%', '&', '[', ']'
+Characters tested:
 
-"_" (underline) on FAT appears as back arrow "<-" on C64.
+* Not allowed chars: | \ " < >  (Cannot copy to FAT SD on Linux)
+* Tested and works as original: ! # $ % & ' ( ) + - . ; @ [ ]
+* ^ becomes up arrow on C64
+* _ underline becomes back arrow "<-"
+* { becomes SHIFT "+" (a big + sign), but always converted to "[" by ai64
+* } becomes SHIFT "-" (a vertical line like |), but always converted to "]" by ai64
+* ~ becomes PI, but always converted to "-" by ai64 (on sd2iec this is the short-filename index separator!)
+* Not tested because not copied by ai64 for other reasons: * , / : = ? \ ` (backtick always converted to apostrophe) (see [[ASCII codes]])
 
 ## P00 files
 
