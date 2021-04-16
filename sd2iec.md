@@ -70,7 +70,9 @@ The [P00 file format](https://www.infinite-loop.at/Power64/Documentation/Power64
 
 The P00 file extension allows any digits to be used in name, e.g. P01, P02 up to P99. That is, if two long CBM names would became the same when cut, the index can be used to make a difference.
 
-This allows all other file formats too: S00, R00, U00.
+This allows all other file formats too: P00, S00, R00, U00.
+
+XE0 to XE4 sd2iec settings specify the behavior with these files. When creating a new file, they may be automatically encapsulated in this format based on this setting. According to my test in XE0, when no encapsulation should occur, it still occurs if you have non-ascii characters in file name (see code references above). 
 
 ## D64 files
 
