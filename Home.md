@@ -12,3 +12,7 @@ burning a CD for IDE64 usage. Most of the archive will be converted to
 
 * [ide64](ide64) compatibility
 * [sd2iec](sd2iec) compatibility
+
+## Similar projects
+
+* https://github.com/exrom/sd2iec_utils
