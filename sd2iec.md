@@ -9,7 +9,7 @@ SD2IEC devices allow to use SD cards on C64. The firmware supports FAT12/FAT16/F
   * in XE+ mode PRG,USR,REL,SEQ could be 16+extension
   * in both XE+ and XE- mode ".PRG" could be removed (no extension) to allow 16 chars
   * in some cases even non-PRG could work without extension, e.g. SID files in a folder (unless also used with IDE64 FileManager)
-* Some other char-conversions may be needed.
+* Some other char-conversions are needed (see below)
 * Consider encapsulating everything in P00 (but I don't really like that idea, as coming from IDE64 background)
 * Consider support for autoswap.lst files (this needs that the D64's of one program are in their own directories, ai64 does not create extra dirs currently. Not all ZIPs that contain multiple D64 files are related D64 files.)
 
@@ -55,14 +55,16 @@ In `is_valid_fat_char()` function:
 
 Characters tested:
 
-* Not allowed chars: | \ " < >  (Cannot copy to FAT SD on Linux)
-* Tested and works as original: ! # $ % & ' ( ) + - . ; @ [ ]
-* ^ becomes up arrow on C64
-* _ underline becomes back arrow "<-"
-* { becomes SHIFT "+" (a big + sign), but always converted to "[" by ai64
-* } becomes SHIFT "-" (a vertical line like |), but always converted to "]" by ai64
-* ~ becomes PI, but always converted to "-" by ai64 (on sd2iec this is the short-filename index separator!)
+* Not allowed chars: | \ " < >  (Cannot copy to FAT SD on Linux) _(OK: all removed in ai64 -w mode!)_
+* Tested and works as original: ! # $ % & ' ( ) + - . ; @ [ ]  _(OK, all allowed already)_
+* ^ becomes up arrow on C64 _(TODO: Removed in non unicode mode)_
+* _ underline becomes back arrow "<-" _(TODO: SPACE would represent underline better than <-)_
+* { becomes SHIFT "+" (a big + sign), _(OK: always converted to "[" by ai64)_
+* } becomes SHIFT "-" (a vertical line like |)  _(OK: always converted to "]" by ai64)_
+* ~ becomes PI (on sd2iec this is the short-filename index separator!) _(OK: always converted to "-" by ai64)_
 * Not tested because not copied by ai64 for other reasons: * , / : = ? \ ` (backtick always converted to apostrophe) (see [[ASCII codes]])
+
+**ai64 changes needed**: "^" is not necessary to remove. "_" should become SPACE.
 
 ## P00 files
 
