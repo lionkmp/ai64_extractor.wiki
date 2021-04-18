@@ -64,7 +64,10 @@ Characters tested:
 * ~ becomes PI (on sd2iec this is the short-filename index separator!) _(OK: always converted to "-" by ai64)_
 * Not tested because not copied by ai64 for other reasons: * , / : = ? \ ` (backtick always converted to apostrophe) (see [[ASCII codes]])
 
-**ai64 changes needed**: "^" is not necessary to remove. "_" should become SPACE.
+**ai64 changes needed**: 
+
+* "^" is not necessary to remove -> under consideration.
+* "_" should become SPACE -> implemented
 
 ## P00 files
 
@@ -78,11 +81,11 @@ XE0 to XE4 sd2iec settings specify the behavior with these files. When creating 
 
 ## D64 files
 
-D64, D41(?), D71 and D81 are supported.
+D64, D41, D71 and D81 are supported by sd2iec.
 
 ## DNP files
 
-FIXME check what is that :)
+CMD Native Partition files. Won't create such in ai64.
 
 ## Uppercase/Lowercase
 
@@ -90,8 +93,24 @@ May not be important, but files created on C64 are always UPPERCASE on the SD ca
 
 _ai64 converts everything to lowercase anyway_
 
+## Test VFAT disk image file
+
+For faster testing of ai64_extractor output archives, this disk image can be used
+
+    dd if=/dev/zero of=fatdisk.img count=2500 bs=1M
+    fdisk fatdisk.img
+
+This will create a 2.5GB disk image called `fatdisk.img`, and then in `fdisk` press "o" to initialize a DOS partition table. Then create a whole disk partition in it using 'n' (enter,enter,enter,enter). Then change it's type with 't' to value 'c'.
+
+    sudo losetup -P --show -f fatdisk.img
+    sudo mkfs.vfat /dev/loop24p1
+    sudo mount /dev/loop24p1 /mnt/disk
+
+This will create loopback device with -P for detecting partitions (use --sector-size if not 512). `mkfs.vfat` will format it. Use the device shown by losetup, but add "p1" for first partition. Mount it. Copying to this disk will report if there are some incompatible file names.
+
 ## External resources
 
 * [sd2iec readme](https://www.sd2iec.de/gitweb/?p=sd2iec.git;a=blob;f=README;h=5d99a5459318a73f8928c06c8498e52479361a2b;hb=HEAD)
 * [SD2IEC card C64-Wiki page](https://www.c64-wiki.com/wiki/SD2IEC)
 * [sd2iec firmware C64-Wiki page](https://www.c64-wiki.com/wiki/sd2iec_(firmware))
+* [sd2iec user's manual on c64os.com](http://www.c64os.com/post/sd2iecdocumentation)
