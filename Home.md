@@ -13,6 +13,26 @@ burning a CD for IDE64 usage. Most of the archive will be converted to
 * [ide64](ide64) compatibility
 * [sd2iec](sd2iec) compatibility
 
+## Command line switches
+
+Single-letter getopt is used, which is quite limited in option names, so here we'll plan when a letter should be reserved for a planned feature.
+
+**Currently in use**
+
+* `-s path/name`    Skip to this source file before staring processing (Use this to continue after something went wrong)
+* `-x ,`            Use ',' as file extension separator (default '.')
+* `-n 100`          Number of maximum files per folder (default 300)
+* `-v`              Verbose, list successfully processed files
+* `-V`              Super-verbose, also list archives while processing them
+* `-w`              Force windows compatible file naming (remove more chars)
+* `-u`              Enable unicode chars like ↑ | (remove otherwise)
+* `-t path`         Temp dir for extractions (default '/tmp/[USER].ai64/')
+* `-e err_handling` Error handling, either 'ignore' (default), 'ask' or 'halt'.
+
+**Planned command line switches**
+
+* `-r prg,sid`  Comma separated list of extensions to **remove** (default: none). (sd2iec may live fine without extension, giving some extra chars to the name especially when it's a `.sid`)
+
 ## Similar projects
 
 * https://github.com/exrom/sd2iec_utils
