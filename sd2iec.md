@@ -2,16 +2,25 @@
 
 SD2IEC devices allow to use SD cards on C64. The firmware supports FAT12/FAT16/FAT32 filesystem on the card.
 
+* ai64_extractor implemented character compatibility for VFAT and sd2iec
+* ai64_extractor implemented file name length compatibility. 2 options: -l 12 for custom extensions (D64, SID, etc), -L 16 for PRG, SEQ, REL, USR
+  * Use `-l 12` for XE+ mode
+  * Use `-l 12 -L 12` for XE- mode.
+
 ## sd2iec support plan
 
-* Filenames 16 char + 3 char extension are too long in sd2iec. There only 16 with extension included allowed.
-* 12 char + extension would be fine, but that leaves room for improvements:
-  * in XE+ mode PRG,USR,REL,SEQ could be 16+extension
-  * in both XE+ and XE- mode ".PRG" could be removed (no extension) to allow 16 chars
-  * in some cases even non-PRG could work without extension, e.g. SID files in a folder (unless also used with IDE64 FileManager)
-* Some other char-conversions are needed (see below)
+* Filenames 16 char + 3 char extension are too long in sd2iec, 16 must include extension -> DONE
+* 12 char + extension would be fine -> DONE
+* in XE+ mode PRG,USR,REL,SEQ could be 16+extension -> DONE
+* Some other char-conversions are needed (see below) -> DONE
+
+**Further possible imrovements**
+
+* in both XE+ and XE- mode ".PRG" could be removed (no extension) to allow 16 chars
+* in some cases even non-PRG could work without extension, e.g. SID files in a folder (unless also used with IDE64 FileManager) _(Reserved a "-r sid,prg" command line switch for this.)_
 * Consider encapsulating everything in P00 (but I don't really like that idea, as coming from IDE64 background)
 * Consider support for autoswap.lst files (this needs that the D64's of one program are in their own directories, ai64 does not create extra dirs currently. Not all ZIPs that contain multiple D64 files are related D64 files.)
+* Could have a `-f sd2iec` and `-f sd2iec_no_xe` standard format settings to enable required switches
 
 ***
 
