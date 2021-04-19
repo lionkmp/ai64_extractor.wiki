@@ -25,13 +25,20 @@ Single-letter getopt is used, which is quite limited in option names, so here we
 * `-v`              Verbose, list successfully processed files
 * `-V`              Super-verbose, also list archives while processing them
 * `-w`              Force windows compatible file naming (remove more chars)
+* `-l 16`           Limit non-standard files' name length (default 16, w/o ext)
+* `-L 16`           Limit standard files' name length (default 16) (PRG, SEQ..)
 * `-u`              Enable unicode chars like ↑ | (remove otherwise)
 * `-t path`         Temp dir for extractions (default '/tmp/[USER].ai64/')
 * `-e err_handling` Error handling, either 'ignore' (default), 'ask' or 'halt'.
 
-**Planned command line switches**
+**Future plans:**
 
 * `-r prg,sid`  Comma separated list of extensions to **remove** (default: none). (sd2iec may live fine without extension, giving some extra chars to the name especially when it's a `.sid`)
+* `-f format`  This could be used to preconfigure options easily for specific output **format**. Examples could be:
+  * `sd2iec` -> `-w -l 12 -n 100`
+  * `sd2iec_no_xe` -> `-w -l 12 -L 12 -n 100`
+  * `fusecfs` -> `-u -x ,`
+  * `pclink` -> `-w`
 
 ## Similar projects
 
